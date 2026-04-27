@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">منصة النجوم للأبطال ✨</title>
+  <!-- مكتبة القصاصات الملونة -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- ربط ملف التنسيق -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- عناصر الخلفية المتحركة -->
+  <div class="bg-elements" id="bg-elements"></div>
+
+  <div class="admin-panel">
+    <!-- اختيار اللغة -->
+    <select id="lang-selector" onchange="changeLang()">
+      <option value="ar">العربية (Arabic)</option>
+      <option value="en">English</option>
+      <option value="de">Deutsch (German)</option>
+    </select>
+    
+    <!-- اختيار السمة -->
+    <select id="theme-selector" onchange="changeTheme()"></select>
+    
+    <select id="student-selector" onchange="switchStudent()"></select>
+    <input type="text" id="new-student-name" placeholder="...">
+    <button class="admin-btn btn-add-user" id="btn-add-txt" onclick="addStudent()">➕ إضافة</button>
+    <button class="admin-btn btn-del-user" id="btn-del-txt" onclick="removeStudent()">🗑️ حذف</button>
+  </div>
+
+  <div class="card" id="main-card" style="display: none;">
+    <span class="avatar" id="avatar-display">🌱</span>
+    <h1 class="student-name"><span id="display-name">...</span> 👑</h1>
+    <div class="rank-badge" id="rank-title">...</div>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar">0%</div>
+    </div>
+    <span class="progress-label" id="progress-label">...</span>
+
+    <div class="points-display" id="score">0</div>
+    
+    <div class="stars-container" id="stars-box"></div>
+
+    <div class="controls">
+      <button class="btn-game game-add" onclick="updatePoints(1)">
+        <span>👍</span>
+        <span id="txt-well-done">أحسنتَ!</span>
+      </button>
+      <button class="btn-game game-sub" onclick="updatePoints(-1)">
+        <span>👎</span>
+        <span id="txt-try-again">حاول ثانية</span>
+      </button>
+      <button class="btn-game game-reset" onclick="resetPoints()">
+        <span id="txt-reset">🔄 ابدأ من جديد</span>
+      </button>
+    </div>
+
+    <div class="encouragement" id="msg">...</div>
+
+    <!-- مؤقت التحدي -->
+    <div class="timer-container" id="timer-ui">
+      <div class="timer-display" id="timer-clock">00:30</div>
+      <button class="timer-btn" id="timer-control" onclick="toggleTimer()">ابدأ التحدي ⏱️</button>
+    </div>
+
+    <!-- نجمة البرق المخفية -->
+    <div class="lightning-star" id="lightning-star">⚡</div>
+  </div>
+
+  <!-- سجل الحركات -->
+  <div class="log-container">
+    <h3 id="log-title">📜 سجل الأبطال</h3>
+    <div id="log-list"></div>
+  </div>
+
+  <div id="empty-msg" style="text-align: center; color: #57606f; margin-top: 50px; display: none;">
+    <h2 id="txt-empty">لا يوجد أبطال حالياً.. أضف بطلاً جديداً للبدء! 🚀</h2>
+  </div>
+
+  <!-- نافذة المفاجأة -->
+  <div class="overlay" id="surprise-overlay">
+    <div class="surprise-content">
+      <h2 id="surprise-title">هدية لبطلنا! 🎁</h2>
+      <span class="gift-box" id="gift-icon" onclick="openGift()">🎁</span>
+      <div class="coupon" id="reward-text"></div>
+      <button class="btn-close" id="btn-close-surprise" onclick="closeSurprise()" style="display:none;">شكراً! ❤️</button>
+    </div>
+  </div>
+
+  <!-- ربط ملفات الجافا سكريبت المنظمة -->
+  <script src="translations.js"></script>
+  <script src="logic.js"></script>
+  <script src="ui-themes.js"></script>
+  <script src="ui-timer.js"></script>
+  <script src="ui-surprises.js"></script>
+  <script src="ui-main.js"></script>
+</body>
+</html>
