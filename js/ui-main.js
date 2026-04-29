@@ -34,6 +34,8 @@ function applyLang() {
       <option value="standard">${i18n.themes.standard}</option>
       <option value="garden">${i18n.themes.garden}</option>
       <option value="space">${i18n.themes.space}</option>
+      <option value="ocean">${i18n.themes.ocean}</option>
+      <option value="desert">${i18n.themes.desert}</option>
     `;
     themeSelector.value = themeVal;
   }
@@ -86,9 +88,13 @@ function updateUI() {
   document.getElementById('display-name').textContent = activeStudent;
   document.getElementById('score').textContent = score;
   
+  let currentRankIndex = 0;
   let currentRank = i18n.ranks[0];
-  for (let r of i18n.ranks) {
-    if (score >= r.min) currentRank = r;
+  for (let i = 0; i < i18n.ranks.length; i++) {
+    if (score >= i18n.ranks[i].min) {
+      currentRank = i18n.ranks[i];
+      currentRankIndex = i;
+    }
   }
   document.getElementById('rank-title').textContent = currentRank.title;
   document.getElementById('avatar-display').textContent = currentRank.avatar;
@@ -96,10 +102,16 @@ function updateUI() {
   const nextGoal = 15;
   const currentProgress = score % nextGoal;
   const progressPercent = (currentProgress / nextGoal) * 100;
-  const progressBar = document.getElementById('progress-bar');
-  if (progressBar) {
-    progressBar.style.width = progressPercent + '%';
-    progressBar.textContent = Math.round(progressPercent) + '%';
+  
+  // تحديث مسار البطل (Hero Path)
+  const pathHero = document.getElementById('path-hero');
+  if (pathHero) {
+    // جعل البطل يتحرك من اليسار لليمين أو العكس حسب الاتجاه
+    const isRtl = document.documentElement.dir === 'rtl';
+    const pos = isRtl ? (100 - progressPercent) : progressPercent;
+    pathHero.style.left = `calc(${progressPercent}% - 20px)`;
+    // تغيير أيقونة البطل حسب الرتبة
+    pathHero.textContent = currentRank.avatar;
   }
   
   const remaining = nextGoal - currentProgress;
@@ -108,19 +120,35 @@ function updateUI() {
 
   const starsBox = document.getElementById('stars-box');
   starsBox.innerHTML = '';
+  const colors = ['#FFD700', '#FF4757', '#2ED573', '#1E90FF', '#FFA502', '#FF6B81', '#747D8C'];
   for (let i = 0; i < score; i++) {
     const star = document.createElement('span');
     star.className = 'star';
+    if (i === score - 1) star.classList.add('star-pop');
     star.textContent = '⭐';
+    star.style.color = colors[Math.floor(Math.random() * colors.length)];
+    star.style.filter = 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))';
     starsBox.appendChild(star);
+  }
+
+  // تحديث لوحة الملصقات (Sticker Board)
+  const stickerBoard = document.getElementById('sticker-board');
+  if (stickerBoard) {
+    stickerBoard.innerHTML = '';
+    i18n.ranks.forEach((rank, index) => {
+      const sticker = document.createElement('div');
+      sticker.className = 'sticker-item';
+      if (score >= rank.min) sticker.classList.add('earned');
+      sticker.textContent = rank.avatar;
+      sticker.title = rank.title;
+      stickerBoard.appendChild(sticker);
+    });
   }
 
   updateHistoryUI();
 
   if (score > 0 && score % nextGoal === 0) {
     showSurprise();
-  } else if (score > 0 && score % 5 === 0) {
-    launchCelebration();
   }
 }
 
@@ -160,9 +188,27 @@ function updatePoints(val) {
     playSound(523, 0.1); 
     const randomMsg = i18n.messages[Math.floor(Math.random() * i18n.messages.length)];
     document.getElementById('msg').textContent = randomMsg;
+    
+    // احتفالية فورية للصغار
+    launchCelebration();
+    
+    // نبض الشخصية
+    const avatar = document.getElementById('avatar-display');
+    avatar.classList.remove('avatar-pulse');
+    void avatar.offsetWidth; // Force reflow
+    avatar.classList.add('avatar-pulse');
   }
   
   updateUI();
+}
+
+function launchCelebration() {
+  confetti({
+    particleCount: 100,
+    spread: 70,
+    origin: { y: 0.6 },
+    colors: ['#FFD700', '#FF4757', '#2ED573', '#1E90FF']
+  });
 }
 
 document.addEventListener('DOMContentLoaded', init);

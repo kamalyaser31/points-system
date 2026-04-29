@@ -14,9 +14,26 @@ const translations = {
       { "min": 60, "title": "فارس الأخلاق 🛡️", "avatar": "🕌" },
       { "min": 100, "title": "الحافظ الصغير 👑", "avatar": "👑" }
     ],
-    "messages": ["بارك الله فيك! ✨", "ما شاء الله! استمر 🌟", "زادك الله علماً وفهماً 📚", "يا بطل الحلقات! 🕌", "جزاك الله خيراً ❤️"],
+    "messages": [
+      "بارك الله فيك! ✨", 
+      "ما شاء الله! استمر 🌟", 
+      "زادك الله علماً وفهماً 📚", 
+      "يا بطل الحلقات! 🕌", 
+      "جزاك الله خيراً ❤️",
+      "أنت فخر لنا! ⭐",
+      "ممتاز يا بطل! 🚀",
+      "إلى الأمام دائماً 🌈",
+      "حفظك الله ورعاك 🙏",
+      "أداء رائع ومميز 💎"
+    ],
     "rewards": ["5 دقائق لعب إضافية 🎈", "قيادة الحلقة اليوم 🕌", "اختيار القصة القادمة 📖", "ملصق ذهبي مميز ⭐", "هدية عينية من المعلم 🎁", "دعاء خاص من المعلم ❤️"],
-    "themes": { "standard": "السمة الافتراضية 🌿", "garden": "بستان الإيمان 🌸", "space": "سماء الحفاظ 🌌" },
+    "themes": { 
+      "standard": "السمة الافتراضية 🌿", 
+      "garden": "بستان الإيمان 🌸", 
+      "space": "سماء الحفاظ 🌌",
+      "ocean": "أعماق المعرفة 🌊",
+      "desert": "واحة العطاء 🏝️"
+    },
     "timer": { "start": "ابدأ التحدي ⏱️", "stop": "إيقاف", "finish": "انتهى الوقت!", "lightning": "نجمة البرق! ⚡" },
     "log": { "title": "📜 سجل الأبطال", "add": "حصل {{name}} على +{{val}} نقاط", "sub": "فقد {{name}} -{{val}} نقاط", "reset": "تم تصفير نقاط {{name}}", "empty": "السجل فارغ حالياً" }
   },
@@ -35,9 +52,26 @@ const translations = {
       { "min": 60, "title": "Knight of Morals 🛡️", "avatar": "🕌" },
       { "min": 100, "title": "The Little Hafiz 👑", "avatar": "👑" }
     ],
-    "messages": ["Barakallahu Feek! ✨", "MashaAllah! Keep going 🌟", "May Allah increase you 📚", "Hero of the session! 🕌", "Jazakallahu Khairan ❤️"],
+    "messages": [
+      "Barakallahu Feek! ✨", 
+      "MashaAllah! Keep going 🌟", 
+      "May Allah increase you 📚", 
+      "Hero of the session! 🕌", 
+      "Jazakallahu Khairan ❤️",
+      "We are proud of you! ⭐",
+      "Excellent, Hero! 🚀",
+      "Always forward 🌈",
+      "May Allah protect you 🙏",
+      "Great performance! 💎"
+    ],
     "rewards": ["5 extra mins of play 🎈", "Lead the session 🕌", "Choose next story 📖", "Special sticker ⭐", "Gift from teacher 🎁", "Special Dua ❤️"],
-    "themes": { "standard": "Standard Theme 🌿", "garden": "Faith Garden 🌸", "space": "Hafiz Sky 🌌" },
+    "themes": { 
+      "standard": "Standard Theme 🌿", 
+      "garden": "Faith Garden 🌸", 
+      "space": "Hafiz Sky 🌌",
+      "ocean": "Depths of Knowledge 🌊",
+      "desert": "Oasis of Giving 🏝️"
+    },
     "timer": { "start": "Start Challenge ⏱️", "stop": "Stop", "finish": "Time's Up!", "lightning": "Lightning Star! ⚡" },
     "log": { "title": "📜 Heroes Log", "add": "{{name}} got +{{val}} points", "sub": "{{name}} lost -{{val}} points", "reset": "{{name}} points reset", "empty": "Log is empty" }
   },
@@ -57,9 +91,26 @@ const translations = {
       { "min": 60, "title": "Ritter der Moral 🛡️", "avatar": "🕌" },
       { "min": 100, "title": "Der kleine Hafiz 👑", "avatar": "👑" }
     ],
-    "messages": ["Barakallahu Feek! ✨", "MashaAllah! Weiter so 🌟", "Möge Allah dein Wissen mehren 📚", "Held der Sitzung! 🕌", "Jazakallahu Khairan ❤️"],
+    "messages": [
+      "Barakallahu Feek! ✨", 
+      "MashaAllah! Weiter so 🌟", 
+      "Möge Allah dein Wissen mehren 📚", 
+      "Held der Sitzung! 🕌", 
+      "Jazakallahu Khairan ❤️",
+      "Wir sind stolz auf dich! ⭐",
+      "Exzellent, Held! 🚀",
+      "Immer vorwärts 🌈",
+      "Möge Allah dich schützen 🙏",
+      "Tolle Leistung! 💎"
+    ],
     "rewards": ["5 Min. Spielzeit 🎈", "Sitzungsleiter heute 🕌", "Wähle Geschichte 📖", "Goldener Aufkleber ⭐", "Geschenk vom Lehrer 🎁", "Besonderes Dua ❤️"],
-    "themes": { "standard": "Standard-Design 🌿", "garden": "Garten des Glaubens 🌸", "space": "Hafiz-Himmel 🌌" },
+    "themes": { 
+      "standard": "Standard-Design 🌿", 
+      "garden": "Garten des Glaubens 🌸", 
+      "space": "Hafiz-Himmel 🌌",
+      "ocean": "Tiefen des Wissens 🌊",
+      "desert": "Oase des Gebens 🏝️"
+    },
     "timer": { "start": "Challenge starten ⏱️", "stop": "Stopp", "finish": "Zeit um!", "lightning": "Blitzstern! ⚡" },
     "log": { "title": "📜 Helden-Logbuch", "add": "{{name}} erhielt +{{val}} Punkte", "sub": "{{name}} verlor -{{val}} Punkte", "reset": "Punkte von {{name}} zurückgesetzt", "empty": "Logbuch ist leer" }
   }
